@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 5 · Defeating Anti-forensics Techniques</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Forensics Part 1</a>
+  <nav>
+    <a class="btn" href="index.html">Home</a>
+    <a class="btn" href="chapter1.html">Ch 1</a>
+    <a class="btn" href="chapter2.html">Ch 2</a>
+    <a class="btn" href="chapter3.html">Ch 3</a>
+    <a class="btn" href="chapter4.html">Ch 4</a>
+    <a class="btn current" href="chapter5.html">Ch 5</a>
+    <a class="btn" href="final1.html">Final A</a>
+    <a class="btn" href="final2.html">Final B</a>
+    <a class="btn" href="final3.html">Final C</a>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <p class="eyebrow">Chapter 5 · Module 05</p>
+  <h1>Defeating Anti-forensics Techniques</h1>
+  <p class="lead">Criminals try to hide, destroy or fake evidence. This chapter shows their tricks and how investigators beat them.</p>
+  <div class="toc">
+    <a class="btn" href="#t1">1. What is anti-forensics</a>
+    <a class="btn" href="#t2">2. Deletion &amp; Recycle Bin</a>
+    <a class="btn" href="#t3">3. File carving &amp; partitions</a>
+    <a class="btn" href="#t4">4. Password protection</a>
+    <a class="btn" href="#t5">5. Steganography, ADS &amp; trails</a>
+    <a class="btn" href="#t6">6. Wiping, overwriting &amp; encryption</a>
+    <a class="btn" href="#t7">7. Countermeasures &amp; tools</a>
+    <a class="btn" href="#chapter-test">Chapter test (20)</a>
+  </div>
+</section>
+
+<section class="topic" id="t1">
+  <h2><span class="num">1</span>What Is Anti-forensics?</h2>
+  <p><strong>Anti-forensics</strong> (also called <strong>counter-forensics</strong>) is a set of techniques used to <strong>complicate or prevent</strong> a proper forensic investigation.</p>
+  <h3>Goals of anti-forensics</h3>
+  <ul>
+    <li>Interrupt and prevent information collection.</li>
+    <li>Make it harder for the investigator to find evidence.</li>
+    <li>Hide traces of the crime.</li>
+    <li>Compromise the accuracy of the forensic report or testimony.</li>
+    <li>Delete evidence that an anti-forensics tool was even used.</li>
+  </ul>
+  <h3>The 12 techniques</h3>
+  <div class="grid">
+    <div class="card"><ul><li>Data/file deletion</li><li>Password protection</li><li>Steganography</li><li>Data hiding in file system structures</li></ul></div>
+    <div class="card"><ul><li>Trail obfuscation</li><li>Artifact wiping</li><li>Overwriting data/metadata</li><li>Encryption</li></ul></div>
+    <div class="card"><ul><li>Program packers</li><li>Minimizing footprint</li><li>Exploiting forensic tool bugs</li><li>Detecting forensic tool activities</li></ul></div>
+  </div>
+  <div class="quiz" data-quiz="c5t1" data-title="Topic 1 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t2">
+  <h2><span class="num">2</span>Data Deletion &amp; Recycle Bin Forensics</h2>
+  <p>When a file is deleted, only the <strong>pointer</strong> to it is removed. The <strong>contents stay on the disk</strong> until overwritten by new data, so they can be recovered (tools: Autopsy, Recover My Files, EaseUS, R-Studio).</p>
+  <div class="grid">
+    <div class="card"><h4>Deleting on FAT</h4><p>The first letter of the file name is replaced with the hex byte <strong>E5h</strong>, meaning "deleted". Its clusters are marked unused but still hold the data.</p></div>
+    <div class="card"><h4>Deleting on NTFS</h4><p>The file entry is marked <strong>unallocated</strong>, and its clusters are marked free in <strong>$BitMap</strong>. Recoverable until the space is reused.</p></div>
+  </div>
+  <p>Normal <strong>Delete</strong> sends files to the Recycle Bin; <strong>Shift+Delete</strong> bypasses it. Deleting from network or USB drives may delete permanently.</p>
+  <h3>Recycle Bin locations</h3>
+  <div class="table-wrap"><table>
+    <tr><th>System</th><th>Location</th></tr>
+    <tr><td>Windows 98 and earlier (FAT)</td><td>Drive:\RECYCLED</td></tr>
+    <tr><td>Windows 2000 / NT / XP (NTFS)</td><td>Drive:\RECYCLER\&lt;SID&gt;</td></tr>
+    <tr><td>Windows Vista and later (NTFS)</td><td>Drive:\$Recycle.Bin\&lt;SID&gt;</td></tr>
+  </table></div>
+  <h3>How deleted files are named</h3>
+  <ul>
+    <li><strong>Before Vista:</strong> path and name stored in a hidden <strong>INFO2</strong> file. File renamed <code>D&lt;drive letter&gt;&lt;#&gt;.&lt;ext&gt;</code>. Example <code>De7.doc</code> = deleted from drive <strong>E:</strong>, the <strong>eighth</strong> file (counting starts at 0), a .doc file.</li>
+    <li><strong>Vista and later:</strong> file renamed <code>$R&lt;random&gt;.&lt;ext&gt;</code> (the content), plus a metadata file <code>$I&lt;same random&gt;.&lt;ext&gt;</code> holding the <strong>original name, original size, and deletion date/time</strong>. Both in <code>C:\$Recycle.Bin\&lt;USER SID&gt;\</code>.</li>
+  </ul>
+  <div class="key"><b>Forensic trick</b>If the $I file is corrupted or deleted by an attacker, the file won't show in the Recycle Bin, but its <strong>$R file is still there</strong>. Check for $R files and recover them with <code>copy &lt;$R file&gt; &lt;destination&gt;</code>.</div>
+  <div class="quiz" data-quiz="c5t2" data-title="Topic 2 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t3">
+  <h2><span class="num">3</span>File Carving &amp; Recovering Deleted Partitions</h2>
+  <p><strong>File carving</strong> recovers files and fragments <strong>without file system metadata</strong>, by looking at <strong>file headers/footers</strong> instead of extensions.</p>
+  <ul>
+    <li>A <strong>file header</strong> (signature or <strong>magic number</strong>) is a constant value that identifies the file format.</li>
+    <li>Changing an extension (e.g., <code>.jpg</code> → <code>.dll</code>) does <strong>not</strong> change the header, so the real type is revealed.</li>
+    <li>A JPEG shows <strong>"JFIF"</strong> in the header, hex <strong>4A 46 49 46</strong>.</li>
+    <li>Hex tools to view headers: 010 Editor, Hexinator, Hex Editor Neo, WinHex, CI Hex Viewer.</li>
+  </ul>
+  <div class="grid">
+    <div class="card"><h4>Windows</h4><p>Deleted files recoverable until overwritten. Tools: Autopsy, Recover My Files, EaseUS Data Recovery Wizard Pro, R-Studio, DiskDigger, Stellar Phoenix, Handy Recovery, Quick Recovery.</p></div>
+    <div class="card"><h4>Linux</h4><p><code>rm</code> removes the <strong>inode</strong> pointer; data stays until overwritten. If a running process keeps a file open, its contents stay. A self-deleting executable can be copied from <code>/proc/&lt;PID&gt;/exe</code>. Tools: TestDisk, PhotoRec, R-Studio, Stellar Phoenix Linux.</p></div>
+    <div class="card"><h4>SSDs</h4><p>Carve images from <strong>TRIM-disabled</strong> SSDs with Autopsy or R-Studio. Autopsy shows results under <strong>$CarvedFiles</strong>.</p></div>
+  </div>
+  <h3>Deleted partitions</h3>
+  <p>Deleting a partition removes its entry from the <strong>MBR partition table</strong>, but the data remains. Tools like <strong>R-Studio</strong> and <strong>EaseUS Data Recovery Wizard</strong> scan the whole disk, find lost partitions and rebuild the table entry. EaseUS recovers FAT and NTFS partitions.</p>
+  <div class="quiz" data-quiz="c5t3" data-title="Topic 3 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t4">
+  <h2><span class="num">4</span>Password Protection &amp; Cracking</h2>
+  <p>Password-protected resources slow investigators down. Tools like <strong>ophcrack</strong> and <strong>RainbowCrack</strong> help get around them.</p>
+  <h3>Password types</h3>
+  <div class="grid">
+    <div class="card"><h4>Cleartext</h4><p>Stored or sent with <strong>no encryption</strong>.</p></div>
+    <div class="card"><h4>Obfuscated</h4><p>Encrypted with an algorithm; <strong>can be reversed</strong> with the reverse algorithm.</p></div>
+    <div class="card"><h4>Hashed</h4><p>Made with a <strong>one-way</strong> algorithm (MD5, SHA). <strong>Not reversible</strong>.</p></div>
+  </div>
+  <h3>Cracking techniques</h3>
+  <ul>
+    <li><strong>Dictionary attack:</strong> tries words from a dictionary file.</li>
+    <li><strong>Brute-force attack:</strong> tries <strong>every combination</strong> of characters.</li>
+    <li><strong>Rule-based attack:</strong> used when <strong>some information</strong> about the password is known.</li>
+  </ul>
+  <p><strong>Tools:</strong> Passware Kit Forensic (finds and decrypts all password-protected items), ophcrack, Cain &amp; Abel, RainbowCrack, Offline NT Password &amp; Registry Editor, L0phtCrack.</p>
+  <div class="quiz" data-quiz="c5t4" data-title="Topic 4 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t5">
+  <h2><span class="num">5</span>Steganography, Alternate Data Streams &amp; Trail Obfuscation</h2>
+  <h3>Steganography</h3>
+  <p>Hiding a secret message <strong>inside an ordinary message/file</strong> (like an image). Attackers hide lists of compromised servers, hacking-tool source code, or attack plans. Investigators examine the <strong>stego-object</strong> to extract it.</p>
+  <ul>
+    <li><strong>OpenStego</strong>: data hiding and watermarking; lets investigators extract hidden data.</li>
+    <li><strong>StegSpy</strong>: detects steganography <strong>and the program used</strong> to hide the message.</li>
+  </ul>
+  <h3>Alternate Data Streams (ADS): hiding in file system structures</h3>
+  <ul>
+    <li>An <strong>NTFS</strong> feature attackers abuse to hide data that doesn't show in Explorer or the command line.</li>
+    <li>Any number of streams can be hidden in one file <strong>without changing its size</strong> or function. Only the <strong>file date</strong> changes.</li>
+    <li>That date can be faked with <strong>TimeStomp</strong>. Hidden ADS can even be used to exploit web servers.</li>
+  </ul>
+  <h3>Trail obfuscation</h3>
+  <p>Goal: <strong>confuse and mislead</strong> investigators through log tampering, fake email headers, timestamp changes and file header changes.</p>
+  <ul>
+    <li>Techniques: log cleaners, spoofing, misinformation, zombie accounts, Trojan commands.</li>
+    <li>Traffic content hidden with <strong>VPNs</strong> and <strong>SSH tunneling</strong>.</li>
+    <li><strong>Timestomp</strong>: a popular tool to delete or modify timestamps.</li>
+  </ul>
+  <div class="quiz" data-quiz="c5t5" data-title="Topic 5 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t6">
+  <h2><span class="num">6</span>Artifact Wiping, Overwriting Data/Metadata &amp; Encryption</h2>
+  <h3>Artifact wiping: permanent deletion</h3>
+  <div class="grid">
+    <div class="card"><h4>1. Disk wiping</h4><p>Erases the disk by removing links to memory blocks and <strong>overwriting</strong> content. E.g., BCWipe Total WipeOut, DriveScrubber, ShredIt.</p></div>
+    <div class="card"><h4>2. File wiping</h4><p>Deletes individual files and file table entries. E.g., BCWipe, R-Wipe &amp; Clean.</p></div>
+    <div class="card"><h4>3. Degaussing / destruction</h4><p><strong>Degaussing</strong> = strong magnetic field wipes the device. NIST destruction methods: disintegration, incineration, pulverizing, shredding, melting.</p></div>
+    <div class="card"><h4>4. Disk formatting</h4><p>Wipes address tables and unlinks files but <strong>does not erase data</strong>, so investigators <strong>can recover</strong> data from a formatted drive.</p></div>
+  </div>
+  <h3>Overwriting data/metadata</h3>
+  <p>Disk sanitizers work in 3 modes: overwrite the <strong>entire media</strong>, <strong>individual files</strong>, or <strong>deleted files</strong>.</p>
+  <p>Investigators build <strong>timelines from timestamps (metadata)</strong>. Since wiping draws attention, attackers instead change metadata. <strong>Timestomp</strong> (part of <strong>Metasploit</strong>) changes <strong>MACE</strong> attributes: <strong>M</strong>odified, <strong>A</strong>ccessed, <strong>C</strong>reated, <strong>E</strong>ntry.</p>
+  <h3>Encryption</h3>
+  <p>Strong encryption makes data <strong>unreadable without the key</strong>. Many programs also offer key files, <strong>full-volume encryption</strong> and plausible deniability. Investigators may use <strong>cryptanalysis</strong>, e.g., <strong>CrypTool</strong>.</p>
+  <div class="quiz" data-quiz="c5t6" data-title="Topic 6 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t7">
+  <h2><span class="num">7</span>Anti-forensics Countermeasures &amp; Tools</h2>
+  <h3>Countermeasures</h3>
+  <ul>
+    <li>Impose strict laws against illegal use of anti-forensics tools.</li>
+    <li>Understand anti-forensic techniques and their <strong>weaknesses</strong>.</li>
+    <li>Use the latest, updated computer forensic tools (CFTs) and test them for vulnerabilities.</li>
+    <li>Train and educate investigators about anti-forensics.</li>
+    <li><strong>Validate results using multiple tools</strong>.</li>
+  </ul>
+  <h3>Anti-forensics tools (used by attackers)</h3>
+  <p>Steganography Studio, CryptaPix, GiliSoft File Lock Pro, wbStego, Data Stash, OmniHide PRO, Masker, DeepSound, <strong>DBAN</strong> (disk wiper), east-tec InvisibleSecrets.</p>
+  <div class="key"><b>Remember</b>Organizations should <strong>back up</strong> data regularly, because wiped or degaussed data is very hard to recover.</div>
+  <div class="quiz" data-quiz="c5t7" data-title="Topic 7 quiz · 5 questions"></div>
+</section>
+
+<section class="panel" id="chapter-test">
+  <h2>Chapter 5 Test</h2>
+  <p>20 questions covering the whole chapter.</p>
+  <div class="quiz" data-quiz="c5all" data-title="Chapter 5 test · 20 questions"></div>
+</section>
+
+<nav class="pager">
+  <a class="btn" href="chapter4.html">← Chapter 4</a>
+  <a class="btn" href="final1.html">Final Exam A →</a>
+</nav>
+</main>
+
+<script>
+window.QUIZ = window.QUIZ || {};
+QUIZ.c5t1 = [
+["Anti-forensics is also known as:",["Counter-forensics","Pro-forensics","Digital readiness","Data acquisition"],0,"Both terms mean techniques that hinder investigations."],
+["The main aim of anti-forensics is to:",["Complicate or prevent a proper forensic investigation","Speed up investigations","Help investigators find evidence","Back up company data"],0,"Anti-forensics works against investigators."],
+["Which is a goal of anti-forensics?",["Compromise the accuracy of a forensic report or testimony","Improve the court's understanding","Preserve evidence for trial","Train investigators"],0,"Attackers want reports to be wrong or unusable."],
+["Which of these is an anti-forensics technique?",["Program packers","Write blocking","Hash validation","Chain of custody"],0,"The others are things investigators use."],
+["'Detecting forensic tool activities' and 'exploiting forensic tool bugs' are examples of:",["Anti-forensics techniques","Forensic readiness steps","Rules of evidence","Data acquisition formats"],0,"They are among the 12 anti-forensics techniques."]
+];
+QUIZ.c5t2 = [
+["When a file is deleted from a hard drive:",["The pointer is deleted but the contents remain until overwritten","The contents are immediately erased","The whole disk is formatted","The file moves to RAM"],0,"That's why deleted files can often be recovered."],
+["On a FAT file system, the OS marks a deleted file by replacing its first letter with:",["E5h","FFh","00h","4Ah"],0,"E5h is the 'deleted' tag."],
+["On NTFS, the clusters of a deleted file are marked free in:",["$BitMap","$Boot","$Volume","$UpCase"],0,"$BitMap records used and unused clusters."],
+["In Windows Vista and later, the Recycle Bin is located at:",["Drive:\\$Recycle.Bin\\<SID>","Drive:\\RECYCLED","Drive:\\RECYCLER\\<SID>","C:\\Windows\\Temp"],0,"RECYCLED was Win 98; RECYCLER was 2000/NT/XP."],
+["In Vista and later, which file holds the original name, size and deletion time?",["The $I file","The $R file","INFO2","$MFTMirr"],0,"$R holds the content; $I holds the metadata."]
+];
+QUIZ.c5t3 = [
+["File carving recovers files based on:",["File headers/footers rather than extensions or metadata","File names only","File system metadata only","The Recycle Bin"],0,"Carving works even when metadata is gone."],
+["A file header that identifies a file format is also called a:",["Magic number","Slack space","Cluster","Partition"],0,"It's a constant signature value."],
+["A JPEG file shows which text in its header?",["JFIF","MZ","PK","GIF8"],0,"JFIF = hex 4A 46 49 46."],
+["When a file is deleted in Linux with rm, what is removed?",["The inode pointing to the file","All the file's data blocks","The whole partition","The kernel"],0,"The data stays until overwritten."],
+["When a partition is deleted, its entry is removed from the:",["MBR partition table","$MFT","Recycle Bin","BIOS chip"],0,"Tools like R-Studio rebuild the missing entry."]
+];
+QUIZ.c5t4 = [
+["Which password type is stored or transmitted WITHOUT encryption?",["Cleartext password","Obfuscated password","Password hash","Salted hash"],0,"Cleartext = plain readable text."],
+["Which password type can be decrypted by applying a reverse algorithm?",["Obfuscated password","Password hash","Brute-force password","Rule-based password"],0,"Obfuscation is reversible; hashing is not."],
+["Password hashes are:",["Generated with a one-way algorithm and not reversible","Easily reversed with any key","Stored in cleartext","Only used on Linux"],0,"MD5 and SHA produce irreversible hashes."],
+["Which attack tries every possible combination of characters?",["Brute-force attack","Dictionary attack","Rule-based attack","Phishing"],0,"Brute force tries everything until it works."],
+["A rule-based attack is used when:",["Some information about the password is known","Nothing at all is known","The password is in cleartext","The disk is degaussed"],0,"Known hints narrow the search."]
+];
+QUIZ.c5t5 = [
+["Steganography is:",["Hiding a secret message within an ordinary message or file","Encrypting a whole disk","Deleting log files","Cracking passwords"],0,"The secret is hidden in plain sight, e.g., inside an image."],
+["Which tool detects steganography AND the program used to hide the message?",["StegSpy","OpenStego","DBAN","ophcrack"],0,"StegSpy identifies 'steganized' files."],
+["Alternate Data Streams (ADS) are a feature of which file system?",["NTFS","FAT12","ext2","HFS"],0,"Attackers abuse NTFS ADS to hide data."],
+["Hiding data in an ADS changes which property of the host file?",["Only the file date","The file size","The file's function","The file name"],0,"Size and function stay the same."],
+["The purpose of trail obfuscation is to:",["Confuse and mislead the forensic investigation","Speed up the investigation","Back up the logs","Validate hash values"],0,"Fake logs, headers and timestamps mislead investigators."]
+];
+QUIZ.c5t6 = [
+["Applying a strong magnetic field to wipe a storage device is called:",["Degaussing","Formatting","Carving","Journaling"],0,"Degaussing destroys magnetic data."],
+["What does formatting a hard drive actually do?",["Wipes address tables and unlinks files, but data can still be recovered","Erases every bit permanently","Encrypts the disk","Physically destroys the disk"],0,"Investigators can recover data from formatted drives."],
+["Which is NOT one of the three modes of overwriting programs (disk sanitizers)?",["Overwrite only the file name","Overwrite the entire media","Overwrite individual files","Overwrite deleted files on the media"],0,"The three modes are entire media, individual files and deleted files."],
+["In MACE attributes, the letters stand for:",["Modified, Accessed, Created, Entry","Memory, Access, Copy, Erase","Master, Allocation, Cluster, Extent","Move, Archive, Compress, Encrypt"],0,"Timestomp alters MACE timestamps."],
+["Which tool can be used for cryptanalysis to decrypt encrypted data?",["CrypTool","DBAN","ShredIt","Masker"],0,"CrypTool is listed for cryptanalysis."]
+];
+QUIZ.c5t7 = [
+["Which is an anti-forensics countermeasure?",["Validate the results of examination using multiple tools","Use only one old tool","Avoid training investigators","Ignore anti-forensics techniques"],0,"Multiple tools catch tricks one tool might miss."],
+["Investigators should use computer forensic tools (CFTs) that are:",["Latest, updated and tested for vulnerabilities","Old and untested","Free only","Written by the suspect"],0,"Attackers exploit bugs in outdated tools."],
+["Which is listed as an anti-forensics tool?",["DBAN","FTK Imager","Autopsy","Get-FileHash"],0,"DBAN wipes disks; the others are forensic tools."],
+["Understanding anti-forensic techniques and their weaknesses helps investigators to:",["Counter them during investigations","Use them on suspects","Delete evidence faster","Avoid writing reports"],0,"Knowing the weakness helps defeat the technique."],
+["Imposing strict laws against illegal use of anti-forensics tools is a:",["Countermeasure","Anti-forensics technique","Data acquisition format","File system feature"],0,"Laws discourage misuse of these tools."]
+];
+QUIZ.c5all = [
+["Which is NOT a goal of anti-forensics?",["Preserving evidence for court","Hiding traces of crime","Interrupting information collection","Deleting evidence that an anti-forensics tool was run"],0,"Preserving evidence is the investigator's goal."],
+["Which tools can recover deleted files on Windows?",["Recover My Files and EaseUS Data Recovery Wizard Pro","Timestomp and DBAN","StegSpy and OpenStego","netcat and CAINE"],0,"Autopsy and R-Studio are also listed."],
+["Pressing Shift+Delete on Windows:",["Bypasses the Recycle Bin","Sends the file to the Recycle Bin","Encrypts the file","Moves the file to USB"],0,"Normal Delete uses the Recycle Bin."],
+["On Windows 98 and earlier (FAT), the Recycle Bin is located at:",["Drive:\\RECYCLED","Drive:\\$Recycle.Bin","Drive:\\RECYCLER\\<SID>","C:\\Temp"],0,"Older FAT systems used RECYCLED."],
+["Before Vista, the hidden file storing the path and name of deleted files was:",["INFO2","$I","$R","$LogFile"],0,"INFO2 was used to restore files."],
+["The Recycle Bin file name 'De7.doc' means the file was deleted from:",["Drive E: and was the eighth file received","Drive D: and was the seventh file","Drive E: and is 7 KB","Drive D: on the 7th day"],0,"D = deleted, e = drive E, 7 = eighth file (counting from 0)."],
+["In Vista and later, deleted file content is stored in a file named:",["$R<random>.<ext>","$I<random>.<ext>","INFO2","Dc1.<ext>"],0,"$R holds the actual file content."],
+["If $I files are missing, the investigator can recover $R files using the command:",["copy","format","del","chkdsk /f"],0,"copy <$R file> <destination> recovers them."],
+["A suspect renames a .jpg file to .dll. How can the investigator find the real file type?",["Check the file header (signature)","Trust the extension","Look at the file size only","Check the Recycle Bin"],0,"Extensions can lie; headers don't change."],
+["The hex signature 4A 46 49 46 in a header confirms a file is:",["A JPEG image","A Windows executable","A ZIP archive","A PDF"],0,"4A 46 49 46 = 'JFIF'."],
+["A self-deleting executable on Linux can still be copied from:",["/proc/<PID>/exe","/etc/passwd","/boot/grub","/var/spool"],0,"The /proc memory image keeps the running program."],
+["In Autopsy, carved data appears under the heading:",["$CarvedFiles","$Recycle.Bin","$MFT","$Extend"],0,"Carved results appear in $CarvedFiles."],
+["Which tools are used to crack passwords during investigations?",["ophcrack and RainbowCrack","OpenStego and StegSpy","BCWipe and ShredIt","Autopsy and WinHex"],0,"Passware, Cain & Abel and L0phtCrack are also listed."],
+["A dictionary attack works by:",["Loading a dictionary file of words to try against accounts","Trying every character combination","Using known hints about the password","Degaussing the disk"],0,"It tries common words and phrases."],
+["Which tool provides data hiding and watermarking and lets investigators extract hidden data?",["OpenStego","StegSpy","Timestomp","DriveScrubber"],0,"OpenStego hides and extracts data."],
+["Which tool is widely used to delete or modify file timestamps?",["Timestomp","CrypTool","PhotoRec","TestDisk"],0,"Timestomp is part of the Metasploit Framework."],
+["Traffic content obfuscation can be achieved using:",["VPNs and SSH tunneling","Write blockers","Hash functions","Recycle Bin"],0,"They hide what is being sent over the network."],
+["Which artifact-wiping method deletes individual files and their file table entries?",["File wiping utilities","Disk degaussing","Disk formatting","Disk partitioning"],0,"BCWipe and R-Wipe & Clean are examples."],
+["Which is a NIST-recommended physical destruction method for media?",["Incineration","Defragmentation","Formatting","Compression"],0,"Others: disintegration, pulverizing, shredding, melting."],
+["Why do attackers often overwrite metadata instead of wiping media?",["Wiping media may draw investigators' attention","Metadata is larger than data","Wiping is illegal but overwriting is legal","Metadata cannot be recovered at all"],0,"Changing timestamps quietly breaks the timeline."]
+];
+</script>
+<script src="assets/quiz.js"></script>
+</body>
+</html>

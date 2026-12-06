@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 2 · Computer Forensics Investigation Process</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Forensics Part 1</a>
+  <nav>
+    <a class="btn" href="index.html">Home</a>
+    <a class="btn" href="chapter1.html">Ch 1</a>
+    <a class="btn current" href="chapter2.html">Ch 2</a>
+    <a class="btn" href="chapter3.html">Ch 3</a>
+    <a class="btn" href="chapter4.html">Ch 4</a>
+    <a class="btn" href="chapter5.html">Ch 5</a>
+    <a class="btn" href="final1.html">Final A</a>
+    <a class="btn" href="final2.html">Final B</a>
+    <a class="btn" href="final3.html">Final C</a>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <p class="eyebrow">Chapter 2 · Module 02</p>
+  <h1>Computer Forensics Investigation Process</h1>
+  <p class="lead">How a real investigation runs from start to finish: get ready, investigate, then report and testify.</p>
+  <div class="toc">
+    <a class="btn" href="#t1">1. The process &amp; its phases</a>
+    <a class="btn" href="#t2">2. Pre-investigation</a>
+    <a class="btn" href="#t3">3. Scene, seizure &amp; preservation</a>
+    <a class="btn" href="#t4">4. Acquisition &amp; analysis</a>
+    <a class="btn" href="#t5">5. Post-investigation</a>
+    <a class="btn" href="#chapter-test">Chapter test (20)</a>
+  </div>
+</section>
+
+<section class="topic" id="t1">
+  <h2><span class="num">1</span>The Forensic Investigation Process &amp; Its Phases</h2>
+  <p>The <strong>forensic investigation process</strong> is a methodical approach to <strong>investigate, seize and analyze</strong> digital evidence, and manage the case from <strong>search and seizure</strong> all the way to <strong>reporting</strong> the result.</p>
+  <h3>Why it matters</h3>
+  <ul>
+    <li>Digital evidence is <strong>fragile</strong>, so strict guidelines protect its integrity.</li>
+    <li>The process must follow <strong>local laws</strong> and precedents. Any deviation can ruin the whole investigation.</li>
+    <li>Steps must be <strong>repeatable and documented</strong>, so every repeat gives the <strong>same findings</strong>. Otherwise findings can be thrown out during <strong>cross-examination</strong>.</li>
+  </ul>
+  <h3>The three phases</h3>
+  <div class="grid">
+    <div class="card"><h4>1. Pre-investigation</h4><p>Before the case starts: set up the forensics lab, build workstations and toolkits, form the team, get approval from authority.</p></div>
+    <div class="card"><h4>2. Investigation</h4><p>The main phase: <strong>acquire, preserve and analyze</strong> evidence to find the source of the crime and the culprit.</p></div>
+    <div class="card"><h4>3. Post-investigation</h4><p><strong>Document</strong> all actions and findings and write a clear <strong>report</strong> that gives acceptable evidence.</p></div>
+  </div>
+  <div class="quiz" data-quiz="c2t1" data-title="Topic 1 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t2">
+  <h2><span class="num">2</span>Pre-investigation Phase: Lab, Team &amp; Tools</h2>
+  <p>A <strong>Computer Forensics Lab (CFL)</strong> is a place that holds the instruments, hardware, software and workstations needed for investigations.</p>
+  <h3>Things to consider when building a lab</h3>
+  <div class="grid">
+    <div class="card"><h4>Planning &amp; budget</h4><p>Expected number of cases, type of investigations, manpower, equipment and software needs.</p></div>
+    <div class="card"><h4>Physical &amp; structural</h4><p>Lab size, access to services, space for work and evidence storage, heating/ventilation/AC.</p></div>
+    <div class="card"><h4>Work area</h4><p>Workstation needs, ambience, internet/network lines, lighting and emergency power.</p></div>
+    <div class="card"><h4>Physical security</h4><p>Electronic sign-in, intrusion alarms, fire suppression.</p></div>
+    <div class="card"><h4>Human resources</h4><p>Number of people needed, training and certification.</p></div>
+    <div class="card"><h4>Licensing</h4><p>Accreditation such as <strong>ASCLD/LAB</strong> and <strong>ISO/IEC 17025</strong>.</p></div>
+  </div>
+
+  <h3>The investigation team</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Role</th><th>Job</th></tr>
+    <tr><td>Photographer</td><td>Photographs the crime scene and evidence</td></tr>
+    <tr><td>Incident Responder</td><td>Takes action when an incident occurs</td></tr>
+    <tr><td>Incident Analyzer</td><td>Analyzes incidents based on how they happened</td></tr>
+    <tr><td>Evidence Examiner/Investigator</td><td>Examines evidence and sorts out the useful parts</td></tr>
+    <tr><td>Evidence Documenter</td><td>Documents all evidence and investigation phases</td></tr>
+    <tr><td>Evidence Manager</td><td>Manages evidence so it stays admissible in court</td></tr>
+    <tr><td>Evidence Witness</td><td>Gives a formal opinion (testimony) in court</td></tr>
+    <tr><td>Attorney</td><td>Gives legal advice</td></tr>
+  </table></div>
+  <div class="key"><b>Team tips</b>Keep the team <strong>small</strong> (confidentiality, no leaks), give everyone clear roles and proper clearance, and choose one <strong>technical lead</strong>.</div>
+
+  <h3>Hardware &amp; software needed</h3>
+  <div class="grid">
+    <div class="card"><h4>Hardware</h4><ul><li>2+ powerful forensic workstations</li><li>Specialized cables</li><li><strong>Write-blockers</strong> and drive duplicators</li><li>Archive/restore devices, media sterilization</li><li>Kits like Paraben First Responder Bundle, DeepSpar Disk Imager, FRED workstation</li></ul></div>
+    <div class="card"><h4>Software</h4><ul><li>Operating systems</li><li>Data discovery, acquisition and analysis tools</li><li>Data recovery and password-cracking tools</li><li>File viewers and type converters</li><li>Security/utility software</li><li>Forensic suites like FTK, Wireshark</li></ul></div>
+  </div>
+  <div class="quiz" data-quiz="c2t2" data-title="Topic 2 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t3">
+  <h2><span class="num">3</span>Investigation Phase (Part 1): Crime Scene, Search &amp; Seizure, Preservation</h2>
+  <p>The investigation follows an <strong>8-step methodology</strong>:</p>
+  <ol>
+    <li>Documenting the electronic crime scene</li>
+    <li>Search and seizure</li>
+    <li>Evidence preservation</li>
+    <li>Data acquisition</li>
+    <li>Data analysis</li>
+    <li>Case analysis</li>
+    <li>Reporting</li>
+    <li>Testifying as an expert witness</li>
+  </ol>
+  <div class="key"><b>Memory trick</b>"<strong>D</strong>on't <strong>S</strong>eize <strong>E</strong>vidence <strong>A</strong>nd <strong>A</strong>nalyze <strong>C</strong>ases <strong>R</strong>ecklessly, <strong>T</strong>hink!" → Document, Seize, Evidence-preserve, Acquire, Analyze data, Case analysis, Report, Testify.</div>
+
+  <h3>Step 1: Documenting the electronic crime scene</h3>
+  <p>Keep a record of everything done. Note the <strong>position</strong> of computers and equipment, hard-to-find components, and the <strong>state</strong> of each device including whether it is <strong>powered on or off</strong>.</p>
+
+  <h3>Step 2: Search and seizure</h3>
+  <p>Includes: planning, <strong>seeking consent</strong>, getting witness signatures, obtaining a <strong>warrant</strong>, collecting incident info, securing the scene, the initial search, and seizing evidence, with special handling for powered-on, powered-off and networked computers, OS shutdown, and mobile devices.</p>
+  <p>A <strong>search and seizure plan</strong> includes: incident description, case name, location, equipment to seize, search type (<strong>overt / covert</strong>), extent of authority, local management approval, regulations, health &amp; safety, and creating a <strong>chain of custody</strong> document.</p>
+
+  <h3>Step 3: Evidence preservation</h3>
+  <p>Proper <strong>handling and documentation</strong> so evidence stays free of contamination. Evidence is isolated, secured, transported and stored in its true state. Tools used: a project <strong>logbook</strong>, a unique <strong>tag</strong> on each item, and a <strong>chain of custody record</strong>.</p>
+  <div class="key"><b>Chain of custody</b>A written record of who handled the evidence and when. At every transfer, <strong>both sender and receiver</strong> record the <strong>date and time</strong>.</div>
+  <div class="quiz" data-quiz="c2t3" data-title="Topic 3 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t4">
+  <h2><span class="num">4</span>Investigation Phase (Part 2): Acquisition, Data Analysis, Case Analysis</h2>
+  <h3>Step 4: Data acquisition</h3>
+  <p><strong>Imaging or collecting</strong> information from media according to standards. It is one of the <strong>most critical steps</strong>: doing it wrong can change the evidence and make it <strong>inadmissible</strong>. The process must be <strong>verifiable and auditable</strong>. (Covered fully in Chapter 4.)</p>
+  <h3>Step 5: Data analysis</h3>
+  <p>Examining, identifying, separating, converting and modeling data to find useful information. Includes:</p>
+  <ul>
+    <li>Analyzing file content, creation/modification dates, users involved and file locations.</li>
+    <li><strong>Timeline generation</strong>.</li>
+    <li>Finding the <strong>root cause</strong> of the incident.</li>
+  </ul>
+  <h3>Step 6: Case analysis</h3>
+  <p>Relating the evidence to the case details to understand <strong>how the whole incident happened</strong> and decide next steps:</p>
+  <ul>
+    <li>Explore other procedures for more evidence (host data, network logs, social media, remote storage).</li>
+    <li>Consider items outside the original scope (e.g., printers and scanners in a <strong>fraud</strong> case).</li>
+    <li>Interview people for extra details (aliases, email accounts, ISP, passwords).</li>
+  </ul>
+  <div class="quiz" data-quiz="c2t4" data-title="Topic 4 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t5">
+  <h2><span class="num">5</span>Post-investigation Phase: Reporting &amp; Testifying</h2>
+  <h3>Gathering and organizing information</h3>
+  <ol>
+    <li>Gather all notes from every phase.</li>
+    <li>Identify facts that support the conclusions.</li>
+    <li>List all evidence to submit with the report.</li>
+    <li>List the conclusions.</li>
+    <li>Organize and classify everything into a concise, accurate report.</li>
+  </ol>
+  <h3>A good investigation report</h3>
+  <p>Should be <strong>clear, concise</strong>, written for the right <strong>audience</strong>, accurate, technically sound, logically structured, able to <strong>withstand legal inspection</strong>, and follow local laws.</p>
+  <h3>Report template contents</h3>
+  <div class="grid">
+    <div class="card"><h4>Executive summary</h4><p>Case number, names of authors/investigators, purpose, significant findings, signature analysis.</p></div>
+    <div class="card"><h4>Objectives &amp; incident details</h4><p>When the incident happened and was reported, who reported it.</p></div>
+    <div class="card"><h4>Investigation process</h4><p>When assigned, which investigators, nature of the claim.</p></div>
+    <div class="card"><h4>Evidence information</h4><p>Location, list of evidence, tools used, how it was preserved.</p></div>
+    <div class="card"><h4>Evaluation &amp; analysis</h4><p>Initial evaluation, techniques, tools, relevant findings.</p></div>
+    <div class="card"><h4>Supporting files &amp; other details</h4><p>Attachments, file paths, expert opinion, attacker's methodology, recommendations.</p></div>
+  </div>
+  <h3>Step 8: Testifying as an expert witness</h3>
+  <p>In court: the <strong>attorney introduces</strong> the expert witness → the attorney <strong>leads the witness through the evidence</strong> → the <strong>opposing counsel cross-examines</strong> (and may try to <strong>discredit</strong> the expert). The witness should be familiar with trial procedures.</p>
+  <div class="quiz" data-quiz="c2t5" data-title="Topic 5 quiz · 5 questions"></div>
+</section>
+
+<section class="panel" id="chapter-test">
+  <h2>Chapter 2 Test</h2>
+  <p>20 questions covering the whole chapter.</p>
+  <div class="quiz" data-quiz="c2all" data-title="Chapter 2 test · 20 questions"></div>
+</section>
+
+<nav class="pager">
+  <a class="btn" href="chapter1.html">← Chapter 1</a>
+  <a class="btn" href="chapter3.html">Chapter 3 →</a>
+</nav>
+</main>
+
+<script>
+window.QUIZ = window.QUIZ || {};
+QUIZ.c2t1 = [
+["The forensic investigation process manages a case from:",["Search and seizure to reporting the result","Buying a computer to selling it","Installing an OS to formatting the disk","The attacker's birth to arrest"],0,"It covers everything from seizing evidence to reporting findings."],
+["Why must investigators follow repeatable, well-documented steps?",["So every repeat gives the same findings and they survive cross-examination","So the investigation takes longer","So nobody else can check the work","So evidence can be changed safely"],0,"Repeatable results are what make findings credible in court."],
+["What is the correct order of the three phases?",["Pre-investigation → Investigation → Post-investigation","Investigation → Pre-investigation → Post-investigation","Post-investigation → Investigation → Pre-investigation","Investigation → Post-investigation → Pre-investigation"],0,"Prepare, investigate, then report."],
+["Setting up a computer forensics lab belongs to which phase?",["Pre-investigation","Investigation","Post-investigation","Testifying"],0,"The lab must exist before the case begins."],
+["Documenting all actions and writing the final report belongs to which phase?",["Post-investigation","Pre-investigation","Investigation","Acquisition"],0,"Post-investigation is about documentation and reporting."]
+];
+QUIZ.c2t2 = [
+["A Computer Forensics Lab (CFL) is:",["A location that houses the tools, hardware, software and workstations needed for investigations","A police station's holding cell","A cloud storage service","A type of forensic software"],0,"It is the physical place where investigations are carried out."],
+["ASCLD/LAB and ISO/IEC 17025 are related to:",["Forensic lab licensing and accreditation","File system formats","Password cracking","Disk interfaces"],0,"They certify the lab's quality and competence."],
+["Which team member gives a formal opinion as testimony in court?",["Evidence witness","Photographer","Incident responder","Evidence documenter"],0,"The evidence (expert) witness testifies."],
+["Why should the investigation team be kept small?",["To protect confidentiality and prevent information leaks","To save money on chairs","Because only one person is legally allowed","To make the case take longer"],0,"Fewer people means fewer chances of leaks."],
+["Write-blockers and drive duplicators are part of the lab's:",["Hardware requirements","Software requirements","Legal requirements","Ambience considerations"],0,"They are physical devices used during acquisition."]
+];
+QUIZ.c2t3 = [
+["What is the FIRST step of the computer forensics investigation methodology?",["Documenting the electronic crime scene","Data analysis","Reporting","Testifying as an expert witness"],0,"You record the scene before touching anything."],
+["When documenting the crime scene, investigators should record each device's:",["Power status (on or off)","Purchase price","Brand popularity","Warranty period"],0,"The state of devices, including power status, matters for later steps."],
+["A search and seizure plan should specify the search type, which can be:",["Overt or covert","Fast or slow","Online or offline","Simple or advanced"],0,"Overt = openly; covert = secretly."],
+["Evidence preservation means:",["Handling and documenting evidence so it stays free of contamination","Deleting duplicate files","Encrypting the suspect's disk","Selling evidence after trial"],0,"Preservation protects the evidence's true state."],
+["When evidence is transferred, the chain of custody record must include:",["The date and time of transfer from both sender and receiver","The suspect's signature","Only the receiver's name","The evidence's market price"],0,"Every transfer is logged by both parties."]
+];
+QUIZ.c2t4 = [
+["Forensic data acquisition is:",["Imaging or collecting information from media according to standards","Deleting suspicious data","Buying new forensic hardware","Interviewing suspects"],0,"Acquisition creates a forensic copy of the data."],
+["Why is data acquisition one of the most critical steps?",["Improper acquisition may alter evidence and make it inadmissible","It is the cheapest step","It is done after the trial","It requires no tools"],0,"Mistakes here can destroy the evidence's value."],
+["Which activity is part of the data analysis step?",["Timeline generation","Obtaining a search warrant","Photographing the crime scene","Introducing the expert witness"],0,"Analysis builds timelines and finds the root cause."],
+["Identifying the root cause of the incident happens during:",["Data analysis","Search and seizure","Pre-investigation","Lab licensing"],0,"Root cause identification is part of data analysis."],
+["Considering printers and scanners as evidence in a fraud case is an example of:",["Case analysis (considering items outside the original scope)","Evidence sterilization","Data acquisition","Disk partitioning"],0,"Case analysis looks at the bigger picture of the incident."]
+];
+QUIZ.c2t5 = [
+["When organizing information for the report, what is the first step?",["Gather all notes from the different investigation phases","Print the report","Send it to the suspect","Delete unneeded evidence"],0,"Start by collecting all your notes."],
+["A good investigation report should be able to:",["Withstand legal inspection","Avoid mentioning evidence","Use as much jargon as possible","Be as long as possible"],0,"The report may be challenged in court."],
+["Which part of the report template includes the case number, purpose and significant findings?",["Executive summary","Supporting files","Recommendations","Attachments"],0,"The executive summary gives the key points up front."],
+["In court, what happens right after the attorney leads the expert witness through the evidence?",["The opposing counsel cross-examines","The judge gives the verdict immediately","The suspect testifies first","The case is closed"],0,"Cross-examination follows direct examination."],
+["During a trial, the opposing counsel may try to:",["Discredit the expert witness","Help the expert witness","Rewrite the report","Collect new evidence"],0,"The other side will challenge the expert's credibility."]
+];
+QUIZ.c2all = [
+["Which phase involves acquisition, preservation and analysis of evidence?",["Investigation phase","Pre-investigation phase","Post-investigation phase","Planning phase"],0,"This is the main phase of the process."],
+["How many steps are in the computer forensics investigation methodology?",["8","3","5","12"],0,"Document, seize, preserve, acquire, analyze data, analyze case, report, testify."],
+["What is the LAST step of the investigation methodology?",["Testifying as an expert witness","Reporting","Data acquisition","Case analysis"],0,"The process ends in the courtroom."],
+["Which step comes right after search and seizure?",["Evidence preservation","Data analysis","Reporting","Case analysis"],0,"Seized evidence must be preserved immediately."],
+["Which step comes right before data analysis?",["Data acquisition","Case analysis","Reporting","Evidence preservation"],0,"You need a forensic copy before analyzing it."],
+["The photographer on the investigation team:",["Photographs the crime scene and the evidence","Gives legal advice","Manages evidence storage","Testifies as an expert"],0,"Photos document the scene as it was found."],
+["The incident responder is responsible for:",["Measures taken when an incident occurs","Writing legal contracts","Photographing evidence","Accrediting the lab"],0,"They react first when something happens."],
+["Who documents all the evidence and the phases of the investigation?",["Evidence documenter","Attorney","Evidence witness","Photographer"],0,"Documentation is the documenter's job."],
+["The attorney on the investigation team:",["Provides legal advice","Analyzes hard drives","Takes crime scene photos","Builds forensic workstations"],0,"Attorneys guide the legal side."],
+["Which role manages evidence so it remains admissible in court?",["Evidence manager","Incident analyzer","Photographer","Technical lead"],0,"The evidence manager protects admissibility."],
+["Which of these is a PHYSICAL SECURITY consideration for a forensic lab?",["Intrusion alarm systems","Number of expected cases","Training and certification","Ambience"],0,"Alarms, electronic sign-in and fire suppression protect the lab."],
+["Training and certification of staff falls under which lab consideration?",["Human resource considerations","Physical security","Structural design","Work area ambience"],0,"HR covers personnel numbers, training and certification."],
+["Which is an example of a computer forensic hardware toolkit?",["FRED forensic workstation","Microsoft Word","Google Chrome","Adobe Photoshop"],0,"FRED, Paraben's bundle and DeepSpar Disk Imager are listed."],
+["Which of these is a SOFTWARE requirement of a forensic lab?",["Data recovery tools","Write-blockers","Specialized cables","Media sterilization systems"],0,"The others are hardware items."],
+["Before searching a suspect's property, investigators generally need:",["A warrant or consent","The suspect's password","A new computer","A press release"],0,"Search and seizure requires legal authority."],
+["A logbook, unique tags and a chain of custody record are used for:",["Evidence preservation","Disk formatting","Password cracking","Network design"],0,"They protect and document evidence during collection and shipping."],
+["Data analysis is the process of:",["Examining, identifying, separating, converting and modeling data to find useful information","Physically seizing devices","Writing the final report","Licensing the lab"],0,"Analysis turns raw data into useful findings."],
+["An investigation report should be written:",["Clearly and concisely for the appropriate audience","Only in technical code","As long as possible","Without any conclusions"],0,"Clarity and audience matter most."],
+["The 'Evidence information' part of a report includes:",["Location of evidence, list of evidence, tools used and preservation","The attacker's favorite food","Only the judge's name","The lab's electricity bill"],0,"It describes what was collected and how."],
+["Why must the investigation process comply with local laws?",["Any breach or deviation may jeopardize the entire investigation","To make it faster","Because laws require using one specific tool","To keep the suspect informed"],0,"Breaking procedure can get the whole case thrown out."]
+];
+</script>
+<script src="assets/quiz.js"></script>
+</body>
+</html>

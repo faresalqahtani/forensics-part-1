@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 4 · Data Acquisition and Duplication</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Forensics Part 1</a>
+  <nav>
+    <a class="btn" href="index.html">Home</a>
+    <a class="btn" href="chapter1.html">Ch 1</a>
+    <a class="btn" href="chapter2.html">Ch 2</a>
+    <a class="btn" href="chapter3.html">Ch 3</a>
+    <a class="btn current" href="chapter4.html">Ch 4</a>
+    <a class="btn" href="chapter5.html">Ch 5</a>
+    <a class="btn" href="final1.html">Final A</a>
+    <a class="btn" href="final2.html">Final B</a>
+    <a class="btn" href="final3.html">Final C</a>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <p class="eyebrow">Chapter 4 · Module 04</p>
+  <h1>Data Acquisition and Duplication</h1>
+  <p class="lead">How investigators copy evidence safely: when the computer is on or off, what to grab first, which copy types and file formats to use, and the 8 steps to do it right.</p>
+  <div class="toc">
+    <a class="btn" href="#t1">1. Live vs dead acquisition</a>
+    <a class="btn" href="#t2">2. Volatility &amp; rules of thumb</a>
+    <a class="btn" href="#t3">3. Types of acquisition</a>
+    <a class="btn" href="#t4">4. Acquisition formats</a>
+    <a class="btn" href="#t5">5. Methodology steps 1–4</a>
+    <a class="btn" href="#t6">6. Methodology steps 5–8</a>
+    <a class="btn" href="#chapter-test">Chapter test (20)</a>
+  </div>
+</section>
+
+<section class="topic" id="t1">
+  <h2><span class="num">1</span>Data Acquisition Fundamentals: Live vs Dead</h2>
+  <p><strong>Data acquisition</strong> = using established methods to extract <strong>Electronically Stored Information (ESI)</strong> from a suspect's computer or storage media. The process must be <strong>verifiable, auditable</strong> and acceptable in court.</p>
+  <div class="grid">
+    <div class="card"><h4>Live acquisition</h4><p>System is <strong>powered ON</strong>. Collects <strong>volatile</strong> data that helps build the incident's timeline and identify users.</p>
+      <ul><li><strong>System data:</strong> configuration, running state, date/time, uptime, running processes, logged-on users, DLLs, swap/temp files</li>
+      <li><strong>Network data:</strong> routing tables, ARP cache, network config, connections</li></ul></div>
+    <div class="card"><h4>Dead (static) acquisition</h4><p>System is <strong>powered OFF</strong>. Data from hard drives, DVDs, USB drives, flash cards, smartphones.</p>
+      <ul><li>Examples: emails, documents, web activity, spreadsheets, <strong>slack space</strong>, <strong>unallocated space</strong>, deleted files</li></ul></div>
+  </div>
+  <div class="key"><b>Typical order</b>Live acquisition first (grab volatile data), <strong>then</strong> shut down, remove the disk and do a dead acquisition of the forensic image.</div>
+  <div class="quiz" data-quiz="c4t1" data-title="Topic 1 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t2">
+  <h2><span class="num">2</span>Order of Volatility &amp; Rules of Thumb</h2>
+  <p>Collect the <strong>most volatile</strong> (fastest to disappear) data <strong>first</strong>. Example order from <strong>RFC 3227</strong>:</p>
+  <ol>
+    <li>Registers and cache</li>
+    <li>Routing table, process table, kernel statistics, and memory</li>
+    <li>Temporary system files</li>
+    <li>Disk or other storage media</li>
+    <li>Remote logging and monitoring data</li>
+    <li>Physical configuration and network topology</li>
+    <li>Archival media (backups)</li>
+  </ol>
+  <div class="key"><b>Easy way to remember</b>From the CPU outward: CPU registers → memory → temp files → disk → remote logs → physical setup → backups. Registers are most volatile; archival media is least.</div>
+  <h3>Rules of thumb</h3>
+  <ul>
+    <li><strong>Never work on the original</strong> evidence. Make a bit-stream or logical image and work on that.</li>
+    <li>Store copies on <strong>clean (sanitized) media</strong>.</li>
+    <li>Make <strong>two or more copies</strong>: one <strong>working copy</strong> for analysis, the others as <strong>library/control copies</strong> (for disclosure, or if the working copy gets corrupted).</li>
+    <li><strong>Verify integrity</strong> of copies against the original (hashes).</li>
+  </ul>
+  <div class="quiz" data-quiz="c4t2" data-title="Topic 2 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t3">
+  <h2><span class="num">3</span>Types of Data Acquisition</h2>
+  <div class="grid">
+    <div class="card"><h4>Logical acquisition</h4><p>Captures <strong>only selected files or file types</strong>. E.g., Outlook <strong>.pst/.ost</strong> files in an email case, or specific records from a big RAID server.</p></div>
+    <div class="card"><h4>Sparse acquisition</h4><p>Like logical, <strong>plus fragments of unallocated data</strong>, so deleted files can be recovered. Use when the whole drive isn't needed.</p></div>
+    <div class="card"><h4>Bit-stream imaging</h4><p>A <strong>bit-by-bit</strong> clone of the entire drive (all sectors and clusters), so deleted files can be recovered. <strong>Most common</strong> method.</p></div>
+  </div>
+  <h3>Two kinds of bit-stream copies</h3>
+  <ul>
+    <li><strong>Disk-to-image file</strong>: most common. Tools: ProDiscover, EnCase, FTK, The Sleuth Kit, X-Ways Forensics.</li>
+    <li><strong>Disk-to-disk</strong>: used when disk-to-image isn't possible, e.g., a <strong>very old/incompatible</strong> drive, or when you need to recover <strong>website/account credentials</strong>. You can adjust the target disk's <strong>geometry</strong> (heads, cylinders, tracks) to match the suspect drive. Tools: EnCase, Tableau Forensic Imager.</li>
+  </ul>
+  <div class="quiz" data-quiz="c4t3" data-title="Topic 3 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t4">
+  <h2><span class="num">4</span>Data Acquisition Formats</h2>
+  <div class="grid">
+    <div class="card"><h4>Raw format</h4><p>Bit-by-bit copy, usually made with the <strong>dd</strong> command.<br><strong>+</strong> Fast transfers, ignores minor read errors, readable by most tools.<br><strong>−</strong> Needs the <strong>same storage size</strong> as the original; may miss bad sectors.</p></div>
+    <div class="card"><h4>Proprietary format</h4><p>Commercial tools' own formats.<br><strong>+</strong> Compression, splitting into segments, embedded <strong>metadata</strong> (time, hashes, case info).<br><strong>−</strong> One tool's format may <strong>not work in other tools</strong>.</p></div>
+    <div class="card"><h4>AFF (Advanced Forensics Format)</h4><p><strong>Open source</strong>. No size limit, compression, metadata space, simple design, cross-platform, internal consistency checks. Extensions: <strong>.afm</strong> (metadata) and <strong>.afd</strong> (segmented image).</p></div>
+    <div class="card"><h4>AFF4</h4><p>Redesign of AFF for <strong>huge</strong> images: less time and storage. Unified data model; object types: <strong>volumes, streams and graphs</strong>, each referenced by a unique URL. Image data and its info can be stored in different places.</p></div>
+  </div>
+  <div class="quiz" data-quiz="c4t4" data-title="Topic 4 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t5">
+  <h2><span class="num">5</span>Acquisition Methodology: Steps 1–4</h2>
+  <p>The 8 steps: <strong>1</strong> Determine the best method → <strong>2</strong> Select the tool → <strong>3</strong> Sanitize target media → <strong>4</strong> Acquire volatile data → <strong>5</strong> Enable write protection → <strong>6</strong> Acquire non-volatile data → <strong>7</strong> Plan for contingency → <strong>8</strong> Validate the acquisition.</p>
+  <h3>Step 1: Determine the best method</h3>
+  <p>Choose based on the situation: size of the source disk, whether you can keep the original, time available, and where the evidence is.</p>
+  <h3>Step 2: Select the tool</h3>
+  <p>Mandatory requirements for imaging tools:</p>
+  <ul>
+    <li>Must <strong>not change the original</strong> content.</li>
+    <li>Must <strong>log I/O errors</strong> (type and location) in a readable form.</li>
+    <li>Must pass scientific <strong>peer review</strong>; results repeatable and verifiable by a third party.</li>
+    <li>Must <strong>alert</strong> if the source is <strong>larger than the destination</strong>.</li>
+    <li>Make a <strong>bit-stream copy</strong> when there are no errors, and a <strong>qualified bit-stream copy</strong> (duplicate except in identified error areas) when I/O errors occur.</li>
+  </ul>
+  <h3>Step 3: Sanitize the target media</h3>
+  <p>Wipe the destination media of any old data <strong>before</strong> using it, and dispose of it the same way afterward. Standards: <strong>NIST SP 800-88</strong>, <strong>DoD 5220.22-M</strong>, NAVSO P-5239-26, German VSITR, Russian GOST P50739-95.</p>
+  <h3>Step 4: Acquire volatile data</h3>
+  <p>Grab data lost on shutdown: running processes, logged-on users, registry, DLLs, clipboard, open files. Tool example: <strong>Belkasoft Live RAM Capturer</strong> (saves <strong>.mem</strong> files).</p>
+  <div class="key"><b>Careful</b>Working on a live system can change RAM contents. A wrong action may even make the system inaccessible.</div>
+  <div class="quiz" data-quiz="c4t5" data-title="Topic 5 quiz · 5 questions"></div>
+</section>
+
+<section class="topic" id="t6">
+  <h2><span class="num">6</span>Acquisition Methodology: Steps 5–8</h2>
+  <h3>Step 5: Enable write protection</h3>
+  <p>A <strong>write blocker</strong> (hardware or software) allows <strong>read-only</strong> access by blocking write commands, so the evidence can't be changed.</p>
+  <div class="grid">
+    <div class="card"><h4>Hardware write blocker</h4><p>Install the device, then boot the examiner-controlled OS. E.g., CRU WiebeTech USB WriteBlocker, Tableau Forensic Bridges.</p></div>
+    <div class="card"><h4>Software write blocker</h4><p>Boot the examiner-controlled OS, then activate protection. E.g., SAFE Block, MacForensicsLab Write Controller.</p></div>
+  </div>
+  <h3>Step 6: Acquire non-volatile data</h3>
+  <p>Mainly the hard disk; possible in both live and dead acquisition with <strong>no big difference</strong> in the amount of data.</p>
+  <ul>
+    <li><strong>Live:</strong> remote tools (e.g., <strong>netcat</strong>) or bootable CDs/USBs (e.g., <strong>CAINE</strong>).</li>
+    <li><strong>Dead:</strong> remove the disk, connect to a forensic workstation, write-block it, run an imaging tool such as <strong>AccessData FTK Imager</strong>.</li>
+  </ul>
+  <h3>Step 7: Plan for contingency</h3>
+  <ul>
+    <li>Be ready for tool or hardware failure: make copies with <strong>more than one tool</strong> (e.g., X-Ways and ProDiscover).</li>
+    <li>Use a <strong>hardware acquisition tool</strong> that accesses the drive at BIOS level to copy the <strong>Host Protected Area (HPA)</strong>.</li>
+    <li>Be prepared for <strong>encrypted drives</strong> (e.g., <strong>BitLocker</strong>) that need the user's key.</li>
+  </ul>
+  <h3>Step 8: Validate the acquisition</h3>
+  <p>Calculate the <strong>hash value</strong> of the original and the copy and compare them. A hash is a <strong>"digital fingerprint"</strong>: same hash = identical data, even with different file names. Algorithms: <strong>CRC-32, MD5, SHA-1, SHA-256</strong>.</p>
+  <ul>
+    <li>Windows PowerShell: <code>Get-FileHash</code> computes a file's hash.</li>
+    <li>Commercial tools (e.g., ProDiscover .eve files) store the original hash and warn if the image doesn't match (corrupt, unreliable).</li>
+    <li><strong>Raw images have no metadata</strong>, so validate them manually.</li>
+  </ul>
+  <div class="quiz" data-quiz="c4t6" data-title="Topic 6 quiz · 5 questions"></div>
+</section>
+
+<section class="panel" id="chapter-test">
+  <h2>Chapter 4 Test</h2>
+  <p>20 questions covering the whole chapter.</p>
+  <div class="quiz" data-quiz="c4all" data-title="Chapter 4 test · 20 questions"></div>
+</section>
+
+<nav class="pager">
+  <a class="btn" href="chapter3.html">← Chapter 3</a>
+  <a class="btn" href="chapter5.html">Chapter 5 →</a>
+</nav>
+</main>
+
+<script>
+window.QUIZ = window.QUIZ || {};
+QUIZ.c4t1 = [
+["Data acquisition is the use of established methods to extract:",["Electronically Stored Information (ESI)","Physical fingerprints","Cash from bank accounts","Hardware parts"],0,"ESI is the digital data pulled from suspect media."],
+["Live acquisition collects data from a system that is:",["Powered ON","Powered OFF","Destroyed","Brand new"],0,"Live = running system."],
+["Dead (static) acquisition collects data from a system that is:",["Powered OFF","Powered ON","Connected to the internet","In sleep mode only"],0,"Dead = turned off."],
+["Which is NETWORK data captured during live acquisition?",["ARP cache and routing tables","Slack space","Archived backups","Printed documents"],0,"Network data includes routing tables, ARP cache and connections."],
+["Which is an example of static data?",["Unallocated drive space","Running processes","Current system uptime","Logged-on users"],0,"Static data stays on the disk after shutdown."]
+];
+QUIZ.c4t2 = [
+["The order of volatility example in the module comes from:",["RFC 3227","ISO 17025","GDPR","NIST SP 800-88"],0,"RFC 3227 lists evidence from most to least volatile."],
+["Which is the MOST volatile item?",["Registers and cache","Archival media","Disk storage","Physical configuration"],0,"CPU registers and cache change constantly."],
+["Which is the LEAST volatile item?",["Archival media","Memory","Temporary system files","Routing table"],0,"Backups/archives last the longest."],
+["The first rule of thumb for data acquisition is:",["Do not work on the original digital evidence","Always delete temporary files first","Work only on the original disk","Never make more than one copy"],0,"Always work on a copy (image)."],
+["Why make two or more copies of the original media?",["One is the working copy; others are control copies in case it gets corrupted","To fill up storage","To send one to the suspect","Because one copy is illegal"],0,"Control/library copies are backups and for disclosure."]
+];
+QUIZ.c4t3 = [
+["Logical acquisition captures:",["Only selected files or file types of interest","Every bit of the entire drive","Only RAM","Only deleted partitions"],0,"E.g., only Outlook .pst/.ost files."],
+["Sparse acquisition differs from logical acquisition because it also collects:",["Fragments of unallocated data","Network traffic","CPU registers","Printer logs"],0,"Unallocated fragments let you recover deleted files."],
+["The most common acquisition method used by forensic investigators is:",["Bit-stream imaging","Logical acquisition","Screenshots","Printing files"],0,"Bit-stream imaging copies everything bit by bit."],
+["When might a disk-to-disk copy be needed instead of disk-to-image?",["When the suspect drive is very old and incompatible with imaging software","When the drive is brand new","When only one email is needed","When the computer is turned on"],0,"Also when recovering website/account credentials."],
+["In a disk-to-disk copy, investigators can adjust the target disk's:",["Geometry (heads, cylinders, tracks)","Color","Brand name","Operating system license"],0,"Matching geometry makes acquisition smooth."]
+];
+QUIZ.c4t4 = [
+["Raw format images are usually created using the:",["dd command","Get-FileHash cmdlet","CHKDSK tool","tune2fs command"],0,"dd makes a bit-by-bit raw copy."],
+["A disadvantage of the raw format is that it:",["Requires the same amount of storage as the original media","Cannot be read by any tool","Is very slow","Always fixes bad sectors"],0,"Raw images are not compressed."],
+["A main disadvantage of proprietary formats is that:",["One tool's image format may not be supported by other tools","They cannot store metadata","They cannot be compressed","They cannot be split"],0,"They lock you into a vendor's tools."],
+["AFF stores image metadata in files with which extension?",[".afm",".afd",".mem",".eve"],0,".afm = metadata; .afd = segmented image files."],
+["The basic object types of AFF4 are:",["Volumes, streams and graphs","Sectors, tracks and cylinders","Users, groups and roles","Headers, footers and bodies"],0,"Each is referenced by a unique URL."]
+];
+QUIZ.c4t5 = [
+["What is Step 1 of the data acquisition methodology?",["Determine the best data acquisition method","Validate data acquisition","Enable write protection","Plan for contingency"],0,"First decide how to acquire."],
+["A mandatory requirement for an imaging tool is that it should:",["Not change the original content","Delete errors automatically","Work only on Windows","Be free of charge"],0,"Changing the original would ruin the evidence."],
+["What should an imaging tool do if the source is larger than the destination?",["Alert the user","Silently cut off the data","Delete the source","Shut down the computer"],0,"The user must be warned."],
+["Why must target media be sanitized before use?",["To remove any prior data residing on it","To make it faster","To install an OS","To encrypt the evidence"],0,"Old data could contaminate the new evidence."],
+["Belkasoft Live RAM Capturer saves memory images in which format?",[".mem",".dd",".E01",".afd"],0,"It captures the entire volatile memory."]
+];
+QUIZ.c4t6 = [
+["A write blocker:",["Allows read-only access by blocking write commands","Speeds up writing to the disk","Encrypts the disk","Deletes old data"],0,"It protects evidence from being changed."],
+["Which is an example of a HARDWARE write blocker?",["Tableau Forensic Bridges","SAFE Block","MacForensicsLab Write Controller","Notepad"],0,"SAFE Block and MacForensicsLab are software."],
+["During live acquisition of a hard disk, which tool can be used remotely?",["netcat","CHKDSK","Paint","tune2fs"],0,"netcat sends data over the network; CAINE is a bootable option."],
+["To copy data in the Host Protected Area (HPA), investigators should consider:",["A hardware acquisition tool that accesses the drive at BIOS level","Deleting the HPA first","A word processor","Formatting the disk"],0,"HPA is hidden from normal OS access."],
+["Validating data acquisition involves:",["Comparing the hash values of the original and the copy","Counting the files manually","Checking the disk's color","Asking the suspect"],0,"Matching hashes prove an exact copy."]
+];
+QUIZ.c4all = [
+["The complete data acquisition process should be:",["Auditable and acceptable in court","Secret and undocumented","Done without tools","Approved by the suspect"],0,"Courts need to be able to check the process."],
+["Volatile information mainly helps investigators to:",["Determine the logical timeline of the incident and possible users responsible","Format the disk","Install software","Recover the BIOS"],0,"Volatile data shows what was happening at that moment."],
+["After live acquisition, the investigator usually:",["Shuts down the machine, removes the disk and acquires its forensic image","Gives the computer back to the suspect","Formats the drive","Deletes the RAM image"],0,"Live acquisition is followed by dead acquisition."],
+["Which item is SYSTEM data captured during live acquisition?",["Running processes","Archival tapes","Printed reports","Paper notes"],0,"Processes, users, uptime and DLLs are system data."],
+["According to RFC 3227, which comes right after registers and cache?",["Routing table, process table, kernel statistics and memory","Archival media","Disk","Physical configuration"],0,"Memory-level data is next most volatile."],
+["Where should forensic copies be stored?",["On clean (sanitized) media","On the suspect's own disk","On any used USB stick","In the Recycle Bin"],0,"Clean media avoids contamination."],
+["After creating copies, investigators should:",["Verify the integrity of the copies against the original","Delete the original","Rename all files","Disable hashing"],0,"Integrity checks prove the copy is exact."],
+["Collecting Outlook .pst or .ost files only is an example of:",["Logical acquisition","Bit-stream imaging","Disk-to-disk copying","Sparse acquisition"],0,"Logical = selected files only."],
+["Which tool is used for bit-stream disk-to-image copying?",["FTK","Microsoft Excel","Adobe Reader","WinZip"],0,"ProDiscover, EnCase, FTK, TSK and X-Ways are listed."],
+["Which tool is listed for disk-to-disk copying?",["Tableau Forensic Imager","Notepad++","Wireshark","Paint"],0,"EnCase and Tableau Forensic Imager are used."],
+["An advantage of the raw format is that it:",["Is readable by most forensic tools","Has built-in compression","Stores case metadata","Splits images automatically"],0,"Raw is the most widely supported format."],
+["Which feature is offered by proprietary formats?",["Embedding metadata such as acquisition time and hash values","Requiring exactly the same storage as the source","Being readable by every tool","Ignoring all errors"],0,"Metadata, compression and splitting are their features."],
+["AFF is best described as:",["An open-source acquisition format","A Microsoft-only format","A file system for Linux","A password cracking tool"],0,"AFF = Advanced Forensics Format, open source."],
+["AFF4 was designed mainly to:",["Handle large amounts of disk images with less time and storage","Replace NTFS","Encrypt emails","Wipe disks"],0,"It is a redesign of AFF for large-scale use."],
+["What is Step 3 of the acquisition methodology?",["Sanitize the target media","Acquire volatile data","Validate data acquisition","Select the tool"],0,"Clean the destination before copying."],
+["Which is a standard for sanitizing media?",["NIST SP 800-88","RFC 3227","ISO/IEC 17025","PCI DSS"],0,"DoD 5220.22-M and VSITR are other examples."],
+["A 'qualified bit-stream copy' is:",["A duplicate except in identified areas where I/O errors occurred","A copy approved by a judge","A compressed copy","A copy of only the MBR"],0,"Made when the tool hits read errors."],
+["Which step comes right after acquiring volatile data?",["Enable write protection on the evidence media","Sanitize the target media","Plan for contingency","Validate data acquisition"],0,"Step 4 volatile → Step 5 write protection."],
+["Microsoft's full disk encryption feature mentioned in the module is:",["BitLocker","EFS only","APFS","FileVault"],0,"Investigators must be ready for BitLocker-encrypted drives."],
+["Which PowerShell cmdlet computes a file's hash value?",["Get-FileHash","Get-GPT","Get-BootSector","Get-PartitionTable"],0,"Use the hash to validate evidence integrity."]
+];
+</script>
+<script src="assets/quiz.js"></script>
+</body>
+</html>

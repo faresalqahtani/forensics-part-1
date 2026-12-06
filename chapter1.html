@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 1 · Computer Forensics Fundamentals</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Forensics Part 1</a>
+  <nav>
+    <a class="btn" href="index.html">Home</a>
+    <a class="btn current" href="chapter1.html">Ch 1</a>
+    <a class="btn" href="chapter2.html">Ch 2</a>
+    <a class="btn" href="chapter3.html">Ch 3</a>
+    <a class="btn" href="chapter4.html">Ch 4</a>
+    <a class="btn" href="chapter5.html">Ch 5</a>
+    <a class="btn" href="final1.html">Final A</a>
+    <a class="btn" href="final2.html">Final B</a>
+    <a class="btn" href="final3.html">Final C</a>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <p class="eyebrow">Chapter 1 · Module 01</p>
+  <h1>Computer Forensics Fundamentals</h1>
+  <p class="lead">The big picture: what computer forensics is, the crimes it deals with, what counts as digital evidence, how organizations get ready, what an investigator does, and which laws matter.</p>
+  <div class="toc">
+    <a class="btn" href="#t1">1. Forensics &amp; cybercrime</a>
+    <a class="btn" href="#t2">2. Digital evidence</a>
+    <a class="btn" href="#t3">3. Forensic readiness</a>
+    <a class="btn" href="#t4">4. The investigator</a>
+    <a class="btn" href="#t5">5. Legal compliance</a>
+    <a class="btn" href="#chapter-test">Chapter test (20)</a>
+  </div>
+</section>
+
+<!-- TOPIC 1 -->
+<section class="topic" id="t1">
+  <h2><span class="num">1</span>What Is Computer Forensics? &amp; Types of Cybercrime</h2>
+  <p><strong>Computer forensics</strong> is a step-by-step, scientific way to <strong>identify, gather, preserve, extract, interpret, document and present</strong> evidence from computers and devices, so that the evidence is <strong>accepted in court</strong> (or in a company's internal/administrative hearing).</p>
+  <div class="key"><b>Think of it like this</b>Police detectives collect fingerprints at a crime scene. A forensic investigator does the same thing, but the "fingerprints" are files, logs and data on devices.</div>
+
+  <h3>Objectives (what it tries to achieve)</h3>
+  <ul>
+    <li>Identify, gather and preserve evidence of a cybercrime, in a <strong>forensically sound</strong> way.</li>
+    <li>Estimate the impact of the attack and figure out the attacker's <strong>intent</strong>.</li>
+    <li>Reduce the organization's losses (money, reputation, time).</li>
+    <li>Protect the organization from similar incidents in the future.</li>
+    <li>Support the <strong>prosecution</strong> of the attacker.</li>
+  </ul>
+
+  <h3>Why we need it</h3>
+  <ul>
+    <li>To keep IT systems and networks safe and running.</li>
+    <li>To extract and interpret facts that <strong>prove the attacker's actions in court</strong>.</li>
+    <li>To track down attackers anywhere in the world.</li>
+    <li>To protect the organization's money and time.</li>
+  </ul>
+
+  <h3>When is it used?</h3>
+  <p>To prepare for incidents (close security holes), decide incident-response actions, act against copyright / intellectual property theft, estimate and reduce damage, and set security rules for <strong>forensic readiness</strong>.</p>
+
+  <h3>Cybercrime</h3>
+  <p><strong>Cybercrime</strong> = any illegal act involving a computing device, network, its systems or applications. Two types based on where the attack comes from:</p>
+  <div class="grid">
+    <div class="card"><h4>Internal / Insider attack</h4><p>Done by a <strong>trusted person who already has authorized access</strong>: current or former employees, business partners, contractors.</p></div>
+    <div class="card"><h4>External attack</h4><p>Done by an <strong>outsider</strong> trying to get unauthorized access, using security loopholes or <strong>social engineering</strong>.</p></div>
+  </div>
+  <p><strong>Examples:</strong> espionage, phishing/spoofing, intellectual property theft, privilege escalation, SQL attacks, cyberterrorism, data manipulation, denial of service (DoS), Trojan horses, cyber defamation, brute-force attacks, cyberwarfare.</p>
+  <p><strong>Impact on organizations:</strong> business disruption, stolen sensitive data, fines for breaking regulations, loss of customer trust, big financial losses, damaged reputation, and loss of <strong>confidentiality, integrity and availability (CIA)</strong>.</p>
+
+  <div class="quiz" data-quiz="c1t1" data-title="Topic 1 quiz · 5 questions"></div>
+</section>
+
+<!-- TOPIC 2 -->
+<section class="topic" id="t2">
+  <h2><span class="num">2</span>Digital Evidence</h2>
+  <p><strong>Digital evidence</strong> = "any information of <strong>probative value</strong> (it helps prove something) that is stored or transmitted in digital form." It is <strong>circumstantial and fragile</strong>: easy to change or destroy, so it must be handled carefully.</p>
+  <div class="key"><b>Locard's Exchange Principle</b>Anyone or anything entering a crime scene <em>takes something</em> of the scene with them and <em>leaves something</em> of themselves behind. In computers: attackers always leave traces (logs, files, connections).</div>
+
+  <h3>Two types of digital evidence</h3>
+  <div class="grid">
+    <div class="card"><h4>Volatile data</h4><p><strong>Lost when power is off.</strong> System time, logged-on users, open files, network info, running processes, process memory, clipboard, command history.</p></div>
+    <div class="card"><h4>Non-volatile data</h4><p><strong>Stays after power off</strong> (on hard disks, memory cards). Hidden files, slack space, swap file, unallocated clusters, hidden partitions, registry settings, event logs.</p></div>
+  </div>
+
+  <h3>Where evidence can be found</h3>
+  <ul>
+    <li><strong>User-created files:</strong> address books, databases, media, documents, bookmarks.</li>
+    <li><strong>User-protected files:</strong> compressed, misnamed, encrypted, password-protected, hidden files, steganography.</li>
+    <li><strong>Computer-created files:</strong> backups, logs, configuration files, printer spool, cookies, swap, system, history and temporary files.</li>
+    <li><strong>Devices:</strong> hard drives, USB thumb drives, memory cards, RAM, phones, printers (usage logs), routers (<strong>configuration files</strong>), network cards (<strong>MAC address</strong>), cameras, GPS (routes, waypoints), IoT/wearables, copiers, fax machines, credit-card skimmers, even scanner glass.</li>
+  </ul>
+
+  <h3>The 5 rules of evidence</h3>
+  <p>For evidence to be accepted in court it must be:</p>
+  <ol>
+    <li><strong>Understandable</strong>: clear to the judges.</li>
+    <li><strong>Admissible</strong>: related to the fact being proved.</li>
+    <li><strong>Authentic</strong>: real and properly related to the incident.</li>
+    <li><strong>Reliable</strong>: no doubt about its authenticity or truth.</li>
+    <li><strong>Complete</strong>: proves the attacker's actions <em>or</em> their innocence.</li>
+  </ol>
+  <div class="key"><b>Memory trick: "U-A-A-R-C"</b>Understandable, Admissible, Authentic, Reliable, Complete.</div>
+
+  <h3>Important rules &amp; standards</h3>
+  <ul>
+    <li><strong>Best Evidence Rule:</strong> the court prefers the <strong>original</strong> evidence over a copy. A duplicate is accepted only if the court finds the reason for using it genuine.</li>
+    <li><strong>Federal Rules of Evidence (USA):</strong> aim for fairness, avoid unnecessary cost and delay, and find the truth.</li>
+    <li><strong>SWGDE</strong> (Scientific Working Group on Digital Evidence): agencies must keep a written <strong>SOP</strong> (standard operating procedure), review it <strong>every year</strong>, use accepted procedures and suitable tools, record every action in writing, and only <strong>qualified people</strong> may do actions that could change evidence.</li>
+    <li><strong>ACPO principles (UK police):</strong>
+      <ol>
+        <li>Don't change the data that may be used in court.</li>
+        <li>If you must access original data, you must be competent and able to explain your actions in court.</li>
+        <li>Keep an <strong>audit trail</strong> so an independent third party can repeat the process and get the same result.</li>
+        <li>The <strong>case officer</strong> is responsible for making sure the law and principles are followed.</li>
+      </ol>
+    </li>
+  </ul>
+
+  <div class="quiz" data-quiz="c1t2" data-title="Topic 2 quiz · 5 questions"></div>
+</section>
+
+<!-- TOPIC 3 -->
+<section class="topic" id="t3">
+  <h2><span class="num">3</span>Forensic Readiness &amp; Business Continuity</h2>
+  <p><strong>Forensic readiness</strong> = an organization's ability to use digital evidence <strong>quickly</strong> and at <strong>low investigation cost</strong>. Basically: be prepared <em>before</em> something bad happens.</p>
+
+  <h3>Benefits</h3>
+  <ul>
+    <li>Fast, efficient investigations with minimal business disruption.</li>
+    <li>Protection against crimes like IP theft, fraud and extortion.</li>
+    <li>Structured evidence storage, which cuts cost and time.</li>
+    <li>Better cooperation with law enforcement.</li>
+    <li>Lets the organization use evidence in its <strong>own defense</strong>.</li>
+  </ul>
+
+  <h3>Link to business continuity</h3>
+  <p>Readiness helps the business keep running by quickly finding which parts were hit and replacing them. It lets a business detect incidents fast, collect legally sound evidence, use fewer resources, recover with less downtime, claim insurance, and prosecute attackers.</p>
+  <div class="grid">
+    <div class="card"><h4>Without readiness you risk…</h4><ul><li>Losing clients (reputation damage)</li><li>System downtime</li><li>Data manipulation, deletion, theft</li><li>Being unable to collect legally sound evidence</li></ul></div>
+    <div class="card"><h4>Readiness planning steps</h4><ul><li>Identify evidence needed for incidents</li><li>Find the sources of evidence</li><li>Decide if an incident needs a full/formal investigation</li><li>Policy to extract evidence legally with minimal disruption</li><li>Secure evidence handling &amp; storage policy</li><li>Document the procedures</li><li>Legal advisory board</li><li>Ready incident response team</li></ul></div>
+  </div>
+
+  <div class="quiz" data-quiz="c1t3" data-title="Topic 3 quiz · 5 questions"></div>
+</section>
+
+<!-- TOPIC 4 -->
+<section class="topic" id="t4">
+  <h2><span class="num">4</span>Roles &amp; Responsibilities of a Forensic Investigator</h2>
+  <p>Forensic investigators use their skills to help organizations and police <strong>investigate and prosecute</strong> cybercriminals. If an <strong>inexperienced person</strong> handles the evidence, it may become <strong>inadmissible</strong> in court. They also help with forensic readiness and incident response.</p>
+
+  <h3>What an investigator does</h3>
+  <ul>
+    <li>Creates an <strong>image (exact copy)</strong> of the original evidence without tampering, to keep its integrity.</li>
+    <li>Recovers data of value, analyzes it and determines the extent of damage.</li>
+    <li>Prepares the analysis <strong>report</strong>.</li>
+    <li>Guides officials carrying out the investigation.</li>
+    <li>Keeps the organization updated on attack methods and recovery techniques.</li>
+    <li><strong>Testifies in court</strong> to help win the case.</li>
+  </ul>
+
+  <h3>What makes a good investigator</h3>
+  <div class="grid">
+    <div class="card"><h4>Skills</h4><ul><li>Interviewing (victims, witnesses, suspects)</li><li>Excellent writing (reports)</li><li>Strong analytical thinking</li><li>Excellent communication</li></ul></div>
+    <div class="card"><h4>Knowledge</h4><ul><li>More than one platform: Windows, Mac, Linux</li><li>Various hardware and software</li><li>Relevant laws</li><li>Keeps up to date; has a network of professionals</li></ul></div>
+  </div>
+
+  <div class="quiz" data-quiz="c1t4" data-title="Topic 4 quiz · 5 questions"></div>
+</section>
+
+<!-- TOPIC 5 -->
+<section class="topic" id="t5">
+  <h2><span class="num">5</span>Legal Compliance in Computer Forensics</h2>
+  <p><strong>Legal compliance</strong> makes sure evidence is collected and analyzed in a way that keeps it <strong>admissible in court</strong>. Investigators must respect these laws and standards:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Law / standard</th><th>In simple words</th></tr>
+    <tr><td>GLBA (Gramm-Leach-Bliley Act)</td><td>Protects customers' financial information held by financial institutions (USA).</td></tr>
+    <tr><td>ECPA (Electronic Communications Privacy Act)</td><td>Protects electronic communications (email, calls) from unauthorized interception (USA).</td></tr>
+    <tr><td>FISMA 2014</td><td>Security requirements for US federal information systems.</td></tr>
+    <tr><td>GDPR</td><td>European Union regulation protecting personal data and privacy.</td></tr>
+    <tr><td>HIPAA 1996</td><td>Protects patients' health information (USA).</td></tr>
+    <tr><td>Data Protection Act 2018</td><td>UK law on how personal data is used.</td></tr>
+    <tr><td>PCI DSS</td><td>Security standard for companies handling <strong>payment card</strong> data.</td></tr>
+    <tr><td>SOX (Sarbanes-Oxley) 2002</td><td>Accurate financial reporting and record-keeping for public companies (USA).</td></tr>
+  </table></div>
+  <h3>Other laws by country (examples)</h3>
+  <ul>
+    <li><strong>USA:</strong> Foreign Intelligence Surveillance Act, Protect America Act 2007, Privacy Act 1974, Computer Security Act 1987, Freedom of Information Act (FOIA).</li>
+    <li><strong>UK:</strong> Regulation of Investigatory Powers Act 2000.</li>
+    <li><strong>Australia:</strong> Cybercrime Act 2001. <strong>India:</strong> Information Technology Act. <strong>Singapore:</strong> Computer Misuse Act. <strong>Canada:</strong> Criminal Code 342.1. <strong>Philippines:</strong> Data Privacy Act 2012. <strong>Germany:</strong> Sections 202a, 303a, 303b.</li>
+  </ul>
+
+  <div class="quiz" data-quiz="c1t5" data-title="Topic 5 quiz · 5 questions"></div>
+</section>
+
+<section class="panel" id="chapter-test">
+  <h2>Chapter 1 Test</h2>
+  <p>20 questions covering the whole chapter.</p>
+  <div class="quiz" data-quiz="c1all" data-title="Chapter 1 test · 20 questions"></div>
+</section>
+
+<nav class="pager">
+  <a class="btn" href="index.html">← Home</a>
+  <a class="btn" href="chapter2.html">Chapter 2 →</a>
+</nav>
+</main>
+
+<script>
+window.QUIZ = window.QUIZ || {};
+QUIZ.c1t1 = [
+["Which statement best describes computer forensics?",["A methodical process to identify, gather, preserve, analyze and present evidence from computing devices so it is acceptable in court","A method for repairing damaged hard disks","A type of antivirus software that removes malware","Writing security policies for a company"],0,"Computer forensics is about handling evidence from devices so that it holds up in legal or administrative proceedings."],
+["An attack carried out by a current or former employee who has authorized access is called:",["An internal (insider) attack","An external attack","A brute-force attack","Cyberwarfare"],0,"Insiders are trusted people with authorized access: employees, partners or contractors."],
+["Which of the following is NOT an objective of computer forensics?",["Increasing the attacker's access to systems","Identifying and preserving evidence of a cybercrime","Supporting the prosecution of the perpetrator","Protecting the organization from similar future incidents"],0,"Forensics aims to stop and prosecute attackers, never to help them."],
+["External attackers usually get into a network by:",["Exploiting security loopholes or using social engineering","Using their normal employee login","Owning the company's servers","Working as contractors with legal access"],0,"Outsiders have no authorized access, so they exploit weaknesses or trick people."],
+["Which is listed as an impact of cybercrime on an organization?",["Loss of customer and stakeholder trust","Faster business operations","Lower regulatory penalties","Better data availability"],0,"Cybercrime damages trust and reputation, and can cause fines and losses."]
+];
+QUIZ.c1t2 = [
+["Locard's Exchange Principle says that:",["Anyone entering a crime scene takes something from it and leaves something behind","Only original evidence is accepted in court","Evidence must be reviewed every year","Volatile data must be collected last"],0,"This is why attackers always leave traces such as logs and files."],
+["Which of these is VOLATILE data?",["Running processes and clipboard contents","Registry settings","Event logs","Slack space on the disk"],0,"Volatile data disappears when the device is powered off."],
+["Which is NOT one of the five rules of evidence?",["Expensive","Admissible","Authentic","Reliable"],0,"The five rules are Understandable, Admissible, Authentic, Reliable and Complete."],
+["The Best Evidence Rule means:",["The court prefers the original evidence rather than a copy","The newest evidence is always the best","Only digital evidence is accepted","Evidence from experts is always trusted"],0,"Originals are considered the best evidence; duplicates need a genuine reason."],
+["ACPO Principle 1 states that:",["No action should change data that may later be relied on in court","The case officer must testify in every case","Evidence must be stored for ten years","Only police may analyze evidence"],0,"In short: do not change the data."]
+];
+QUIZ.c1t3 = [
+["Forensic readiness is an organization's ability to:",["Use digital evidence quickly and with minimal investigation cost","Delete old evidence automatically","Avoid all cyberattacks forever","Hire police officers"],0,"Readiness = being prepared to use evidence fast and cheaply."],
+["Which is a benefit of forensic readiness?",["Structured evidence storage that reduces investigation cost and time","More system downtime","Less cooperation with law enforcement","Slower investigations"],0,"Well-organized evidence makes investigations faster and cheaper."],
+["A lack of forensic readiness may result in:",["Inability to collect legally sound evidence","Faster recovery from incidents","Lower insurance claims","Fewer clients lost"],0,"Without preparation, evidence may be lost or collected incorrectly."],
+["Which is a forensic readiness planning step?",["Identify the potential evidence required for an incident","Delete logs to save disk space","Wait until an incident happens to find evidence sources","Avoid involving legal advisors"],0,"Planning starts by knowing what evidence you will need and where it is."],
+["How does forensic readiness support business continuity?",["It allows quick identification and replacement of affected components so services continue","It stops all employees from working","It removes the need for backups","It guarantees no attacks happen"],0,"Fast identification of damage means less downtime."]
+];
+QUIZ.c1t4 = [
+["Why should an inexperienced person NOT examine digital evidence?",["The evidence might become inadmissible in court","It would make the investigation too fast","Evidence can only be viewed by judges","It is illegal to look at a computer"],0,"Mishandling evidence can get it rejected in court."],
+["An investigator creates an image of the original evidence in order to:",["Work on a copy and keep the original's integrity","Delete the original afterward","Share it on social media","Make the file smaller"],0,"Working on a copy protects the original from changes."],
+["Which is a responsibility of a forensic investigator?",["Testifying in court about the findings","Writing the company's marketing plan","Installing games on suspect machines","Hiding evidence from lawyers"],0,"Investigators present and defend their findings in court."],
+["A good investigator should be well-versed in:",["More than one platform, such as Windows, Mac and Linux","Only one operating system","Only hardware repair","Graphic design"],0,"Evidence can come from any platform, so broad knowledge is needed."],
+["Which skill helps gather information from victims, witnesses and suspects?",["Interviewing skills","Typing speed","Programming in assembly","Video editing"],0,"Interviews are a key source of case information."]
+];
+QUIZ.c1t5 = [
+["Legal compliance in computer forensics mainly ensures that:",["Collected evidence is admissible in court","Investigations are always free","Attackers get warned early","Evidence is deleted after review"],0,"Following laws keeps evidence acceptable to the court."],
+["HIPAA is mainly concerned with protecting:",["Health information","Payment card data","Military secrets","Video game copyrights"],0,"HIPAA covers patients' health information in the USA."],
+["Which standard applies to organizations that handle payment card data?",["PCI DSS","FISMA","GDPR","FOIA"],0,"PCI DSS = Payment Card Industry Data Security Standard."],
+["GDPR is a data protection regulation of:",["The European Union","India","Australia","Canada"],0,"GDPR protects personal data in the EU."],
+["The Regulation of Investigatory Powers Act 2000 belongs to:",["The United Kingdom","The United States","Singapore","Brazil"],0,"It is listed as a UK law relevant to forensics."]
+];
+QUIZ.c1all = [
+["Data that is lost as soon as a device is powered off is called:",["Volatile data","Non-volatile data","Archival data","Static data"],0,"Volatile = disappears without power (RAM, processes, etc.)."],
+["Which of these is an example of NON-volatile data?",["Event logs","Clipboard contents","Logged-on users","Process memory"],0,"Event logs are saved on disk and survive a shutdown."],
+["Digital evidence is described as:",["Circumstantial and fragile","Permanent and unchangeable","Always physical","Only found on servers"],0,"It can be easily altered or destroyed, so it must be handled with care."],
+["Digital evidence is defined as any information of ______ value stored or transmitted in digital form.",["Probative","Monetary","Historical","Artistic"],0,"Probative means it helps prove something."],
+["The 'Complete' rule of evidence means the evidence must:",["Prove the attacker's actions or their innocence","Be printed on paper","Be collected by police only","Contain every file on the disk"],0,"Complete evidence tells the whole story, either way."],
+["The 'Reliable' rule of evidence means:",["There must be no doubt about the evidence's authenticity or truth","The evidence must be cheap to collect","The evidence must come from a reliable company","The evidence must be recent"],0,"Reliable evidence is trustworthy."],
+["The 'Understandable' rule of evidence means evidence must be:",["Clear and understandable to the judges","Written in a programming language","Understood only by experts","Translated into English"],0,"Judges must be able to follow it."],
+["According to SWGDE, agency management must review its SOPs:",["Every year (annually)","Every 10 years","Only after a court loss","Never"],0,"SWGDE Standard 1.2 requires an annual SOP review."],
+["ACPO Principle 3 requires:",["An audit trail so an independent third party can repeat the process and get the same result","That evidence be destroyed after the trial","That only one copy of evidence exists","That suspects approve the investigation"],0,"A recorded, repeatable process proves the work is sound."],
+["Under the ACPO principles, who has overall responsibility for following the law and principles?",["The case officer (person in charge of the investigation)","The suspect","The judge","The IT help desk"],0,"ACPO Principle 4 puts responsibility on the case officer."],
+["On a router, potential evidence is mainly found in:",["Its configuration files","Its power cable","Its plastic case","Its LED lights"],0,"Router configuration files can show settings and activity."],
+["What evidence can a network interface card (NIC) provide?",["The MAC address","Printed documents","Voice recordings","GPS routes"],0,"Each NIC has a MAC (Media Access Control) address."],
+["Encrypted, password-protected, hidden and misnamed files belong to which category?",["User-protected files","Computer-created files","User-created files","System boot files"],0,"Users protect or hide these files on purpose."],
+["Cookies, swap files and log files belong to which category?",["Computer-created files","User-protected files","User-created files","Steganography files"],0,"The system creates them automatically."],
+["Which of the following is an example of a cybercrime?",["Denial-of-Service attack","Disk defragmentation","Installing security patches","Making a data backup"],0,"DoS attacks are listed among cybercrime examples."],
+["One need for computer forensics is to:",["Track down perpetrators from different parts of the world","Speed up internet connections","Design new computer hardware","Replace police officers"],0,"Cybercrime crosses borders, so forensics helps trace attackers globally."],
+["Under the Best Evidence Rule, a duplicate can be accepted when:",["The court finds the reasons for submitting the duplicate genuine","The duplicate is printed in color","The original is too heavy","The defense agrees to pay for it"],0,"Duplicates are allowed if the reason is genuine."],
+["The Sarbanes-Oxley Act (SOX) of 2002 mainly deals with:",["Accurate financial reporting by public companies","Patient health records","Payment card security","European privacy rights"],0,"SOX targets corporate financial records and accountability."],
+["Who can be an insider attacker?",["Current or former employees, business partners or contractors","Only foreign governments","Only anonymous hackers","Only competitors"],0,"Insiders are people who have, or had, authorized access."],
+["Establishing a legal advisory board to guide the investigation is part of:",["Forensic readiness planning","Disk formatting","Steganography","Password cracking"],0,"It is one of the forensic readiness planning steps."]
+];
+</script>
+<script src="assets/quiz.js"></script>
+</body>
+</html>
